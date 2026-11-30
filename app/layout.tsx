@@ -16,7 +16,13 @@ const body = Urbanist({
 
 export const metadata: Metadata = {
   title: "AllyTimeTracking",
-  description: "Zeiterfassung und Urlaubsplanung in einem Tool."
+  description: "Zeiterfassung und Urlaubsplanung in einem Tool.",
+  icons: {
+    icon: [
+      { url: "/icon-black.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-white.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" }
+    ]
+  }
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
