@@ -21,7 +21,7 @@ export async function AppShell({
 }) {
   return (
     <div className="min-h-screen">
-      <header className="border-b border-sand bg-white/70 backdrop-blur">
+      <header className="border-b border-sand dark:border-[var(--border)] bg-white/70 dark:bg-black/30 backdrop-blur">
         <div className="container flex flex-wrap items-center justify-between gap-4 py-5">
           <Link href="/time" className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-2xl bg-accent text-white flex items-center justify-center">
@@ -33,7 +33,7 @@ export async function AppShell({
           </Link>
           <TopNav isAdmin={currentUser.role === "admin"} />
           <div className="flex items-center gap-3">
-            <span className="text-sm text-[#6b5e51]">{currentUser.name}</span>
+            <span className="text-sm text-[var(--muted)]">{currentUser.name}</span>
             <form action={logoutAction}>
               <button className="btn btn-primary" type="submit">
                 Logout
@@ -46,7 +46,7 @@ export async function AppShell({
         {!hideTitle ? (
           <div className="mb-6">
             <h1 className="font-display text-3xl">{title}</h1>
-            {description ? <p className="text-[#6b5e51] mt-2">{description}</p> : null}
+            {description ? <p className="text-[var(--muted)] mt-2">{description}</p> : null}
           </div>
         ) : null}
         {children}

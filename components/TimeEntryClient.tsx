@@ -343,7 +343,7 @@ export function TimeEntryClient({
         <div className="flex items-center gap-3">
           <h2 className="font-display text-3xl">Zeiterfassung</h2>
         </div>
-        <div className="flex items-center gap-3 text-sm text-[#6b5e51] flex-nowrap overflow-x-auto">
+        <div className="flex items-center gap-3 text-sm text-[var(--muted)] flex-nowrap overflow-x-auto">
           {gesamtsaldo !== null ? (
             <>
               <span>Gesamtsaldo:</span>
@@ -378,7 +378,7 @@ export function TimeEntryClient({
             <div className="w-10 h-5 bg-sand rounded-full peer peer-checked:bg-accent transition" />
             <div className="absolute left-0.5 top-0.5 h-4 w-4 bg-white rounded-full transition peer-checked:translate-x-5" />
           </label>
-          <span className="text-xs text-[#6b5e51]">Wochenenden anzeigen</span>
+          <span className="text-xs text-[var(--muted)]">Wochenenden anzeigen</span>
           {loading ? <span>Lädt...</span> : null}
         </div>
       </div>
@@ -476,10 +476,10 @@ export function TimeEntryClient({
                     {formatInTimeZone(dayDate, BERLIN_TZ, "dd.MM.yyyy")}
                   </div>
                 {holiday ? (
-                  <div className="text-sm text-[#6b5e51]">{`Feiertag: ${holiday.name}`}</div>
+                  <div className="text-sm text-[var(--muted)]">{`Feiertag: ${holiday.name}`}</div>
                 ) : null}
                 {isVacation ? (
-                  <div className="text-sm text-[#6b5e51]">{vacationHalfDay ? "Urlaub (½)" : "Urlaub"}</div>
+                  <div className="text-sm text-[var(--muted)]">{vacationHalfDay ? "Urlaub (½)" : "Urlaub"}</div>
                 ) : null}
                 </div>
                 <div className="flex items-center gap-2">

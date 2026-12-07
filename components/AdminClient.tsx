@@ -420,15 +420,15 @@ export function AdminClient() {
         </button>
         <div className="grid gap-3">
           {users.map((user) => (
-            <div key={user.id} className="border border-sand rounded-2xl p-4">
+            <div key={user.id} className="border border-sand dark:border-[var(--border)] rounded-2xl p-4">
               {(() => {
                 const scheduleSaveState = scheduleSaveStates[user.id] ?? "idle"
                 const schedule = scheduleData[user.id]
                 return (
                   <>
               <div className="font-medium">{user.name}</div>
-              <div className="text-sm text-[#6b5e51]">{user.email}</div>
-              <div className="mt-2 flex items-center gap-2 text-xs text-[#6b5e51]">
+              <div className="text-sm text-[var(--muted)]">{user.email}</div>
+              <div className="mt-2 flex items-center gap-2 text-xs text-[var(--muted)]">
                 <span>Rolle:</span>
                 <button
                   className={`btn px-2 py-1 text-[11px] ${
@@ -473,11 +473,11 @@ export function AdminClient() {
               <div className="mt-4 grid gap-3">
                 <span className="label">Sollzeit</span>
                 {!schedule ? (
-                  <p className="text-xs text-[#6b5e51]">Lädt...</p>
+                  <p className="text-xs text-[var(--muted)]">Lädt...</p>
                 ) : (
                   <>
                     {schedule.current ? (
-                      <p className="text-xs text-[#6b5e51]">
+                      <p className="text-xs text-[var(--muted)]">
                         Aktuell (ab {formatDateDe(schedule.current.effectiveFrom)}):{" "}
                         {weekdays
                           .map(
@@ -494,7 +494,7 @@ export function AdminClient() {
                         {schedule.upcoming.map((upcoming) => (
                           <li
                             key={upcoming.id}
-                            className="flex items-center justify-between gap-2 text-xs text-[#6b5e51]"
+                            className="flex items-center justify-between gap-2 text-xs text-[var(--muted)]"
                           >
                             <span>
                               Ab {formatDateDe(upcoming.effectiveFrom)}:{" "}
@@ -519,7 +519,7 @@ export function AdminClient() {
                       className="grid gap-2"
                       onSubmit={(event) => void updateWorkingTimeSchedule(event, user.id)}
                     >
-                      <label className="flex flex-col gap-1 text-xs text-[#6b5e51] w-fit">
+                      <label className="flex flex-col gap-1 text-xs text-[var(--muted)] w-fit">
                         <span>Gültig ab</span>
                         <input
                           className="input py-2 text-sm"
@@ -532,7 +532,7 @@ export function AdminClient() {
                       </label>
                       <div className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-7">
                         {weekdays.map((day) => (
-                          <label key={day.key} className="flex flex-col gap-1 text-xs text-[#6b5e51]">
+                          <label key={day.key} className="flex flex-col gap-1 text-xs text-[var(--muted)]">
                             <span>{day.label}</span>
                             <input
                               className="input py-2 text-sm"
@@ -602,7 +602,7 @@ export function AdminClient() {
 
       <dialog
         ref={dialogRef}
-        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand w-full max-w-lg"
+        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand dark:border-[var(--border)] w-full max-w-lg"
         onClose={() => setShowCreateModal(false)}
         onCancel={(event) => {
           event.preventDefault()
@@ -718,7 +718,7 @@ export function AdminClient() {
 
       <dialog
         ref={deleteDialogRef}
-        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand w-full max-w-md"
+        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand dark:border-[var(--border)] w-full max-w-md"
         onClose={() => setConfirmDelete(null)}
         onCancel={(event) => {
           event.preventDefault()
@@ -733,7 +733,7 @@ export function AdminClient() {
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display text-xl">Nutzer löschen</h2>
             </div>
-            <p className="text-sm text-[#6b5e51]">
+            <p className="text-sm text-[var(--muted)]">
               Soll <span className="font-semibold">{confirmDelete.name}</span> ({confirmDelete.email})
               wirklich entfernt werden?
             </p>
@@ -758,7 +758,7 @@ export function AdminClient() {
 
       <dialog
         ref={resetDialogRef}
-        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand w-full max-w-md"
+        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand dark:border-[var(--border)] w-full max-w-md"
         onClose={() => setResetPasswordFor(null)}
         onCancel={(event) => {
           event.preventDefault()
@@ -773,7 +773,7 @@ export function AdminClient() {
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display text-xl">Neues Passwort vergeben</h2>
             </div>
-            <p className="text-sm text-[#6b5e51] mb-4">
+            <p className="text-sm text-[var(--muted)] mb-4">
               Für <span className="font-semibold">{resetPasswordFor.name}</span> ({resetPasswordFor.email})
             </p>
             <div className="grid gap-3">

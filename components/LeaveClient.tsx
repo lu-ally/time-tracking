@@ -244,15 +244,15 @@ export function LeaveClient({
       {error ? <div className="text-sm text-ember">{error}</div> : null}
       <div className="grid gap-4 md:grid-cols-3">
         <div className="card p-5">
-          <div className="text-sm text-[#6b5e51]">Gesamtanspruch</div>
+          <div className="text-sm text-[var(--muted)]">Gesamtanspruch</div>
           <div className="font-display text-3xl">{formatDays(allowance)} Tage</div>
         </div>
         <div className="card p-5">
-          <div className="text-sm text-[#6b5e51]">Verbraucht</div>
+          <div className="text-sm text-[var(--muted)]">Verbraucht</div>
           <div className="font-display text-3xl">{formatDays(usedLocal)} Tage</div>
         </div>
         <div className="card p-5">
-          <div className="text-sm text-[#6b5e51]">Verbleibend</div>
+          <div className="text-sm text-[var(--muted)]">Verbleibend</div>
           <div
             className={`font-display text-3xl ${remainingLocal < 0 ? "text-ember" : "text-accent"}`}
           >
@@ -265,7 +265,7 @@ export function LeaveClient({
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div>
             <h2 className="font-display text-xl">Teamkalender</h2>
-            <div className="flex items-center gap-2 text-sm text-[#6b5e51] mt-1">
+            <div className="flex items-center gap-2 text-sm text-[var(--muted)] mt-1">
               <button
                 className="btn btn-ghost px-2 py-1 text-xs w-8 justify-center"
                 type="button"
@@ -319,10 +319,10 @@ export function LeaveClient({
           </div>
         </div>
         {filteredTeam.length === 0 ? (
-          <div className="text-[#6b5e51]">Keine Einträge.</div>
+          <div className="text-[var(--muted)]">Keine Einträge.</div>
         ) : (
           <div className="grid gap-4">
-            <div className="grid grid-cols-7 gap-2 text-xs text-[#6b5e51]">
+            <div className="grid grid-cols-7 gap-2 text-xs text-[var(--muted)]">
               {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((label) => (
                 <div key={label} className="text-center font-semibold">
                   {label}
@@ -343,9 +343,13 @@ export function LeaveClient({
                   <div
                     key={key}
                     className={`relative min-h-[90px] rounded-xl border p-2 ${
-                      isToday ? "border-accent ring-1 ring-accent/40" : "border-sand"
-                    } ${isCurrentMonth ? "bg-white" : "bg-sand/40 text-[#6b5e51]"} ${
-                      holidayName ? "bg-emerald-50 border-emerald-200" : ""
+                      isToday ? "border-accent ring-1 ring-accent/40" : holidayName ? "border-emerald-200 dark:border-emerald-800" : "border-sand dark:border-[var(--border)]"
+                    } ${isCurrentMonth ? "" : "text-[var(--muted)]"} ${
+                      holidayName
+                        ? "bg-emerald-50 dark:bg-emerald-950"
+                        : isCurrentMonth
+                          ? "bg-white dark:bg-[var(--input)]"
+                          : "bg-sand/40 dark:bg-transparent"
                     }`}
                   >
                     <div className={`text-xs mb-1 ${isToday ? "font-bold text-accent" : ""}`}>
@@ -364,7 +368,7 @@ export function LeaveClient({
                             key={entry.id}
                             type="button"
                             className={`block w-full text-[11px] truncate text-left ${
-                              isMine ? "font-semibold text-ink hover:underline" : "text-[#6b5e51] cursor-default"
+                              isMine ? "font-semibold text-ink dark:text-[var(--text)] hover:underline" : "text-[var(--muted)] cursor-default"
                             }`}
                             onClick={() => {
                               if (!isMine) return
@@ -381,7 +385,7 @@ export function LeaveClient({
                       {extraCount > 0 ? (
                         <button
                           type="button"
-                          className="text-[11px] text-[#6b5e51] hover:underline"
+                          className="text-[11px] text-[var(--muted)] hover:underline"
                           onClick={() => setPopoverDay(popoverDay === key ? null : key)}
                         >
                           +{extraCount} weitere
@@ -392,7 +396,7 @@ export function LeaveClient({
                       ) : null}
                     </div>
                     {popoverDay === key ? (
-                      <div className="absolute z-10 left-2 right-2 top-8 rounded-lg border border-sand bg-white p-2 text-[11px] shadow-soft">
+                      <div className="absolute z-10 left-2 right-2 top-8 rounded-lg border border-sand dark:border-[var(--border)] bg-white dark:bg-[var(--card)] p-2 text-[11px] shadow-soft">
                         <div className="font-semibold mb-1">Weitere Einträge</div>
                         <div className="space-y-1 max-h-24 overflow-auto">
                           {dayEntries.slice(maxVisible).map((entry) => (
@@ -400,7 +404,7 @@ export function LeaveClient({
                               key={entry.id}
                               type="button"
                               className={`text-left ${
-                                entry.user?.id === currentUserId ? "font-semibold text-ink" : "text-[#6b5e51]"
+                                entry.user?.id === currentUserId ? "font-semibold text-ink dark:text-[var(--text)]" : "text-[var(--muted)]"
                               }`}
                               onClick={() => {
                                 if (entry.user?.id !== currentUserId) return
@@ -426,7 +430,7 @@ export function LeaveClient({
 
       <dialog
         ref={dialogRef}
-        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand w-full max-w-lg"
+        className="backdrop:bg-black/40 rounded-2xl p-0 border border-sand dark:border-[var(--border)] w-full max-w-lg"
         onClose={() => setShowModal(false)}
         onCancel={(event) => {
           event.preventDefault()
@@ -477,7 +481,7 @@ export function LeaveClient({
           >
             <input type="hidden" name="startDate" value={modalStart} />
             <input type="hidden" name="endDate" value={modalEnd} />
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#6b5e51]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--muted)]">
               <div>
                 Zeitraum: {formatInTimeZone(fromZonedTime(`${modalStart}T00:00:00`, BERLIN_TZ), BERLIN_TZ, "dd.MM.yyyy")} –{" "}
                 {formatInTimeZone(fromZonedTime(`${modalEnd}T00:00:00`, BERLIN_TZ), BERLIN_TZ, "dd.MM.yyyy")}
@@ -527,7 +531,7 @@ export function LeaveClient({
                 </button>
               </div>
             </div>
-            <div className="grid grid-cols-7 gap-2 text-xs text-[#6b5e51]">
+            <div className="grid grid-cols-7 gap-2 text-xs text-[var(--muted)]">
               {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((label) => (
                 <div key={label} className="text-center font-semibold">
                   {label}
@@ -554,12 +558,22 @@ export function LeaveClient({
                     key={key}
                     type="button"
                     className={`min-h-[44px] rounded-xl border p-1 text-[10px] text-left ${
-                      isToday ? "border-accent ring-1 ring-accent/40" : "border-sand"
-                    } ${isCurrentMonth ? "bg-white" : "bg-sand/40 text-[#6b5e51]"} ${
-                      holidayName ? "bg-emerald-50 border-emerald-200" : ""
+                      isStart || isEnd || isToday
+                        ? "border-accent"
+                        : holidayName
+                          ? "border-emerald-200 dark:border-emerald-800"
+                          : "border-sand dark:border-[var(--border)]"
+                    } ${isToday ? "ring-1 ring-accent/40" : ""} ${isCurrentMonth ? "" : "text-[var(--muted)]"} ${
+                      isStart || isEnd
+                        ? "bg-accent/20"
+                        : holidayName
+                          ? "bg-emerald-50 dark:bg-emerald-950"
+                          : isCurrentMonth
+                            ? "bg-white dark:bg-[var(--input)]"
+                            : "bg-sand/40 dark:bg-transparent"
                     } ${inRange ? "ring-2 ring-accent/40" : ""} ${
                       isWeekend ? "opacity-60" : ""
-                    } ${isStart || isEnd ? "bg-accent/20 text-ink border-accent" : ""}`}
+                    }`}
                     onClick={() => {
                       if (!rangeSelecting) {
                         setModalStart(key)
@@ -577,7 +591,7 @@ export function LeaveClient({
                     }}
                   >
                     <div className={isToday ? "font-bold text-accent" : ""}>{formatInTimeZone(day, BERLIN_TZ, "dd")}</div>
-                    {holidayName ? <div className="mt-1 text-[8px] text-emerald-900 truncate">{holidayName}</div> : null}
+                    {holidayName ? <div className="mt-1 text-[8px] text-emerald-900 dark:text-emerald-200 truncate">{holidayName}</div> : null}
                   </button>
                 )
               })}
@@ -602,8 +616,8 @@ export function LeaveClient({
                 Ende halbtägig
               </label>
             </div>
-            <div className="text-sm text-[#6b5e51]">
-              Verbrauch für diesen Eintrag: <span className="font-semibold text-ink">{formatDays(previewUsedDays)} Tage</span>
+            <div className="text-sm text-[var(--muted)]">
+              Verbrauch für diesen Eintrag: <span className="font-semibold text-ink dark:text-[var(--text)]">{formatDays(previewUsedDays)} Tage</span>
             </div>
             <div className="flex justify-between gap-2">
               {editingEntry ? (

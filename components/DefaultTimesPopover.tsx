@@ -85,7 +85,7 @@ export function DefaultTimesPopover({
               onChange={(event) => setPause(event.target.value)}
             />
           </label>
-          <p className="text-xs text-[#6b5e51]">Die Endzeit wird automatisch berechnet.</p>
+          <p className="text-xs text-[var(--muted)]">Die Endzeit wird automatisch berechnet.</p>
           {error ? <p className="text-xs text-red-600">{error}</p> : null}
           <button type="submit" className="btn btn-primary px-3 py-1 text-xs justify-self-start">
             Speichern

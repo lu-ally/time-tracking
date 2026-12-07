@@ -80,7 +80,7 @@ export function EvaluationClient({ initialMonth }: { initialMonth: string }) {
           <a className="btn btn-primary px-3 py-1 text-xs whitespace-nowrap" href="/api/admin/evaluation/export">
             CSV Export (Alle User)
           </a>
-          {loading ? <span className="text-sm text-[#6b5e51]">Lädt...</span> : null}
+          {loading ? <span className="text-sm text-[var(--muted)]">Lädt...</span> : null}
         </div>
       </div>
 
@@ -89,7 +89,7 @@ export function EvaluationClient({ initialMonth }: { initialMonth: string }) {
       <div className="card overflow-x-auto">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="border-b border-sand text-left">
+            <tr className="border-b border-sand dark:border-[var(--border)] text-left">
               <th className="px-4 py-3">User</th>
               <th className="px-4 py-3">E-Mail</th>
               <th className="px-4 py-3">Erfasst (Monat)</th>
@@ -100,15 +100,15 @@ export function EvaluationClient({ initialMonth }: { initialMonth: string }) {
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td className="px-4 py-4 text-[#6b5e51]" colSpan={5}>
+                <td className="px-4 py-4 text-[var(--muted)]" colSpan={5}>
                   Keine User vorhanden.
                 </td>
               </tr>
             ) : (
               rows.map((row) => (
-                <tr key={row.userId} className="border-b border-sand/60">
+                <tr key={row.userId} className="border-b border-sand/60 dark:border-[var(--border)]">
                   <td className="px-4 py-3 font-medium">{row.name}</td>
-                  <td className="px-4 py-3 text-[#6b5e51]">{row.email}</td>
+                  <td className="px-4 py-3 text-[var(--muted)]">{row.email}</td>
                   <td className="px-4 py-3">{formatUnsignedMinutes(row.recordedMinutesMonth)}</td>
                   <td className={`px-4 py-3 ${row.saldoMinutesMonth >= 0 ? "text-accent" : "text-ember"}`}>
                     {formatMinutes(row.saldoMinutesMonth)}
