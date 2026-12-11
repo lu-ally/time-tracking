@@ -51,7 +51,8 @@ export default async function LeavePage({
         entry.endDate,
         entry.halfDayStart,
         entry.halfDayEnd,
-        previousHolidays
+        previousHolidays,
+        previousYear
       )
     )
   }, 0)
@@ -74,7 +75,7 @@ export default async function LeavePage({
   const used = entries.reduce((sum, entry) => {
     return (
       sum +
-      leaveDaysUsed(entry.startDate, entry.endDate, entry.halfDayStart, entry.halfDayEnd, holidays)
+      leaveDaysUsed(entry.startDate, entry.endDate, entry.halfDayStart, entry.halfDayEnd, holidays, year)
     )
   }, 0)
 
@@ -85,6 +86,7 @@ export default async function LeavePage({
         holidays={holidays}
         allowance={allowanceBase}
         used={used}
+        year={year}
         currentUserId={user.id}
       />
     </AppShell>

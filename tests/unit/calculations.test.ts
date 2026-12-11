@@ -12,4 +12,11 @@ describe("calculations", () => {
     const days = leaveDaysUsed("2026-05-01", "2026-05-02", false, false, holidays)
     expect(days).toBe(0)
   })
+
+  it("counts only the days of a cross-year leave that fall into the given year", () => {
+    const holidays = [...hamburgHolidays(2026), ...hamburgHolidays(2027)]
+    expect(leaveDaysUsed("2026-12-21", "2027-01-01", false, false, holidays, 2026)).toBe(7)
+    expect(leaveDaysUsed("2026-12-21", "2027-01-01", false, false, holidays, 2027)).toBe(0)
+    expect(leaveDaysUsed("2026-12-30", "2027-01-04", false, true, holidays, 2027)).toBe(0.5)
+  })
 })

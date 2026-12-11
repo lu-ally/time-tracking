@@ -66,7 +66,8 @@ export async function GET(request: NextRequest) {
           entry.endDate,
           entry.halfDayStart,
           entry.halfDayEnd,
-          previousHolidays
+          previousHolidays,
+          previousYear
         )
       )
     }, 0)

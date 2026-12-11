@@ -17,8 +17,11 @@ export function leaveDaysUsed(
   endDate: string,
   halfDayStart: boolean,
   halfDayEnd: boolean,
-  holidays: Holiday[]
+  holidays: Holiday[],
+  year?: number
 ) {
+  // With a year, only the days of a cross-year leave that fall into that year are counted.
+  const yearPrefix = year === undefined ? null : `${year}-`
   const start = parseBerlinDate(startDate)
   const end = parseBerlinDate(endDate)
   let count = 0
@@ -27,7 +30,7 @@ export function leaveDaysUsed(
     const dateString = formatInTimeZone(day, BERLIN_TZ, "yyyy-MM-dd")
     const weekday = day.getDay()
     const isWeekend = weekday === 0 || weekday === 6
-    if (!isWeekend) {
+    if (!isWeekend && (!yearPrefix || dateString.startsWith(yearPrefix))) {
       let increment = 1 - holidayReduction(dateString, holidays)
       if (dateString === startDate && halfDayStart) increment -= 0.5
       if (dateString === endDate && halfDayEnd) increment -= 0.5
