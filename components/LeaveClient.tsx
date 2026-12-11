@@ -25,25 +25,27 @@ export type LeaveEntry = {
   user?: { id: string; name: string }
 }
 
+type LeaveSummary = {
+  year: number
+  allowance: number
+  used: number
+}
+
 export function LeaveClient({
   initialDate,
   holidays: initialHolidays,
-  allowance,
-  used,
-  year: statsYear,
+  summary: initialSummary,
   currentUserId
 }: {
   initialDate: string
   holidays: Holiday[]
-  allowance: number
-  used: number
-  year: number
+  summary: LeaveSummary
   currentUserId: string
 }) {
   const [date, setDate] = useState(initialDate)
-  const [statsEntries, setStatsEntries] = useState<LeaveEntry[] | null>(null)
+  const [summary, setSummary] = useState<LeaveSummary>(initialSummary)
   const [holidaysByYear, setHolidaysByYear] = useState<Record<number, Holiday[]>>({
-    [statsYear]: initialHolidays
+    [initialSummary.year]: initialHolidays
   })
   const [teamEntries, setTeamEntries] = useState<LeaveEntry[]>([])
   const [filter, setFilter] = useState("all")
@@ -63,7 +65,7 @@ export function LeaveClient({
   const pickerYear = Number(pickerMonth.split("-")[0])
 
   // The month grids show days of neighbouring years, and a leave can span the turn of the year.
-  const requestedHolidayYears = useRef(new Set([statsYear]))
+  const requestedHolidayYears = useRef(new Set([initialSummary.year]))
   useEffect(() => {
     const needed = new Set([year - 1, year, year + 1, pickerYear - 1, pickerYear, pickerYear + 1])
     for (const neededYear of needed) {
@@ -80,14 +82,14 @@ export function LeaveClient({
   const holidays = useMemo(() => Object.values(holidaysByYear).flat(), [holidaysByYear])
 
   const load = useCallback(async () => {
-    const response = await fetch(`/api/leave?start=${statsYear}-01-01&end=${statsYear}-12-31`)
-    const data = await response.json()
-    setStatsEntries(data.entries ?? [])
+    const summaryResponse = await fetch(`/api/leave/summary?year=${year}`)
+    const summaryData = await summaryResponse.json()
+    if (summaryData.summary) setSummary(summaryData.summary)
 
     const teamResponse = await fetch(`/api/leave?start=${year}-01-01&end=${year}-12-31&team=true`)
     const teamData = await teamResponse.json()
     setTeamEntries(teamData.entries ?? [])
-  }, [year, statsYear])
+  }, [year])
 
   useEffect(() => {
     void load()
@@ -120,24 +122,7 @@ export function LeaveClient({
     }
   }, [showModal, editingEntry, date])
 
-  const usedLocal = useMemo(() => {
-    if (!statsEntries) return used
-    return statsEntries.reduce((sum, entry) => {
-      return (
-        sum +
-        leaveDaysUsed(
-          entry.startDate,
-          entry.endDate,
-          entry.halfDayStart,
-          entry.halfDayEnd,
-          holidays,
-          statsYear
-        )
-      )
-    }, 0)
-  }, [statsEntries, holidays, used, statsYear])
-
-  const remainingLocal = allowance - usedLocal
+  const remaining = summary.allowance - summary.used
   const formatDays = useCallback((value: number) => {
     return new Intl.NumberFormat("de-DE", {
       minimumFractionDigits: 0,
@@ -268,19 +253,19 @@ export function LeaveClient({
       {error ? <div className="text-sm text-ember">{error}</div> : null}
       <div className="grid gap-4 md:grid-cols-3">
         <div className="card p-5">
-          <div className="text-sm text-[var(--muted)]">Gesamtanspruch {statsYear}</div>
-          <div className="font-display text-3xl">{formatDays(allowance)} Tage</div>
+          <div className="text-sm text-[var(--muted)]">Gesamtanspruch {summary.year}</div>
+          <div className="font-display text-3xl">{formatDays(summary.allowance)} Tage</div>
         </div>
         <div className="card p-5">
-          <div className="text-sm text-[var(--muted)]">Verbraucht {statsYear}</div>
-          <div className="font-display text-3xl">{formatDays(usedLocal)} Tage</div>
+          <div className="text-sm text-[var(--muted)]">Verbraucht {summary.year}</div>
+          <div className="font-display text-3xl">{formatDays(summary.used)} Tage</div>
         </div>
         <div className="card p-5">
-          <div className="text-sm text-[var(--muted)]">Verbleibend {statsYear}</div>
+          <div className="text-sm text-[var(--muted)]">Verbleibend {summary.year}</div>
           <div
-            className={`font-display text-3xl ${remainingLocal < 0 ? "text-ember" : "text-accent"}`}
+            className={`font-display text-3xl ${remaining < 0 ? "text-ember" : "text-accent"}`}
           >
-            {formatDays(remainingLocal)} Tage
+            {formatDays(remaining)} Tage
           </div>
         </div>
       </div>
