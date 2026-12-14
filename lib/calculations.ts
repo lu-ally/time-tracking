@@ -1,7 +1,7 @@
 import { addDays } from "date-fns"
 import { formatInTimeZone } from "date-fns-tz"
 import { Holiday, holidayReduction } from "./holidays"
-import { BERLIN_TZ, parseBerlinDate } from "./time"
+import { BERLIN_TZ, berlinWeekday, parseBerlinDate } from "./time"
 
 export function workMinutes(entry: {
   startMinutes: number
@@ -28,7 +28,7 @@ export function leaveDaysUsed(
   let day = start
   while (day <= end) {
     const dateString = formatInTimeZone(day, BERLIN_TZ, "yyyy-MM-dd")
-    const weekday = day.getDay()
+    const weekday = berlinWeekday(day)
     const isWeekend = weekday === 0 || weekday === 6
     if (!isWeekend && (!yearPrefix || dateString.startsWith(yearPrefix))) {
       let increment = 1 - holidayReduction(dateString, holidays)

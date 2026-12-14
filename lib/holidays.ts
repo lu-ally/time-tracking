@@ -1,6 +1,6 @@
 import { addDays, isWithinInterval } from "date-fns"
 import { formatInTimeZone } from "date-fns-tz"
-import { BERLIN_TZ, parseBerlinDate } from "./time"
+import { BERLIN_TZ, berlinWeekday, parseBerlinDate } from "./time"
 
 export type Holiday = {
   date: string
@@ -77,7 +77,7 @@ export function countWeekdaysExcludingHolidays(
   let day = start
   while (day <= end) {
     const dayString = formatInTimeZone(day, BERLIN_TZ, "yyyy-MM-dd")
-    const weekday = day.getDay()
+    const weekday = berlinWeekday(day)
     const isWeekend = weekday === 0 || weekday === 6
     if (!isWeekend) {
       count += 1 - holidayReduction(dayString, holidays)

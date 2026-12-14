@@ -11,6 +11,11 @@ export function berlinDateString(date: Date) {
   return formatInTimeZone(date, BERLIN_TZ, "yyyy-MM-dd")
 }
 
+// 0 = Sunday … 6 = Saturday in Berlin, independent of the server's time zone.
+export function berlinWeekday(date: Date) {
+  return Number(formatInTimeZone(date, BERLIN_TZ, "i")) % 7
+}
+
 export function parseBerlinDate(dateString: string) {
   return fromZonedTime(`${dateString}T00:00:00`, BERLIN_TZ)
 }

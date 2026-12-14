@@ -19,4 +19,9 @@ describe("calculations", () => {
     expect(leaveDaysUsed("2026-12-21", "2027-01-01", false, false, holidays, 2027)).toBe(0)
     expect(leaveDaysUsed("2026-12-30", "2027-01-04", false, true, holidays, 2027)).toBe(0.5)
   })
+
+  it("counts Berlin weekdays regardless of the server time zone", () => {
+    // Mo 02.03. – Fr 06.03.2026; on a UTC server Berlin midnight is still the previous day.
+    expect(leaveDaysUsed("2026-03-02", "2026-03-06", false, false, [])).toBe(5)
+  })
 })
